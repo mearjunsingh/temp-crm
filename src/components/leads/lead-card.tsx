@@ -10,7 +10,7 @@ import { formatDistanceToNow } from "date-fns";
 
 export function LeadCard({ lead }: { lead: Lead }) {
   const source = useStore((s) => s.sources.find((x) => x.id === lead.source_id));
-  const owner = useStore((s) => s.team.find((x) => x.id === lead.assigned_to));
+  const team = useStore((s) => s.team);
 
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
     id: lead.id,
@@ -61,7 +61,13 @@ export function LeadCard({ lead }: { lead: Lead }) {
           <span className="text-[10px] text-muted-foreground">
             {formatDistanceToNow(new Date(lead.last_activity_at ?? lead.created_at), { addSuffix: true })}
           </span>
-          <Avatar member={owner} size={22} />
+          <div className="flex -space-x-1.5">
+            {(lead.assigned_to || []).map(id => {
+              const m = team.find(t => t.id === id);
+              return <Avatar key={id} member={m} size={20} className="ring-2 ring-card" />;
+            })}
+            {(lead.assigned_to || []).length === 0 && <Avatar size={20} />}
+          </div>
         </div>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useStore } from "@/lib/store";
 import type { Activity, ActivityChannel } from "@/lib/types";
 import { MessageCircle, Mail, Phone, StickyNote, Smartphone, MessagesSquare, ArrowDownLeft, ArrowUpRight } from "lucide-react";
@@ -28,11 +28,12 @@ export function ActivityTimeline({
   title?: string;
   showCompose?: boolean;
 }) {
-  const activities = useStore((s) =>
-    s.activities
+  const allActivities = useStore((s) => s.activities);
+  const activities = useMemo(() => {
+    return allActivities
       .filter((a) => (leadId ? a.lead_id === leadId : true) && (studentId ? a.student_id === studentId : true))
-      .sort((a, b) => (a.created_at < b.created_at ? 1 : -1)),
-  );
+      .sort((a, b) => (a.created_at < b.created_at ? 1 : -1));
+  }, [allActivities, leadId, studentId]);
   const team = useStore((s) => s.team);
   const addActivity = useStore((s) => s.addActivity);
 

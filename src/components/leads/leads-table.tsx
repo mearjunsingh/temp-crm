@@ -36,7 +36,7 @@ export function LeadsTable({ leads }: { leads: Lead[] }) {
             leads.map((l) => {
               const src = sources.find((s) => s.id === l.source_id);
               const stage = pipeline.find((s) => s.id === l.stage_id);
-              const owner = team.find((t) => t.id === l.assigned_to);
+              const assigned = team.filter((t) => (l.assigned_to || []).includes(t.id));
               return (
                 <TableRow key={l.id}>
                   <TableCell>
@@ -56,8 +56,10 @@ export function LeadsTable({ leads }: { leads: Lead[] }) {
                     </StatusBadge>
                   </TableCell>
                   <TableCell>
-                    {owner ? (
-                      <div className="flex items-center gap-2"><Avatar member={owner} size={22} /><span className="text-xs">{owner.name}</span></div>
+                    {assigned.length > 0 ? (
+                      <div className="flex -space-x-1.5">
+                        {assigned.map(m => <Avatar key={m.id} member={m} size={22} className="ring-2 ring-background" />)}
+                      </div>
                     ) : <span className="text-xs text-muted-foreground">Unassigned</span>}
                   </TableCell>
                   <TableCell className="text-xs text-muted-foreground">

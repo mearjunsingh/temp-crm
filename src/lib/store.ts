@@ -3,11 +3,11 @@ import { persist } from "zustand/middleware";
 import type {
   Activity, ChannelIntegration, Course, DocumentRecord, Lead, LeadSource,
   MigrationService, PipelineStage, ProcessStage, Student, StudentCourse,
-  StudentProcess, Task, TeamMember, ID,
+  StudentProcess, Task, TeamMember, ID, Payment,
 } from "./types";
 import {
   seedActivities, seedChannels, seedCourses, seedDocs, seedLeads, seedMigration,
-  seedPipeline, seedProcessStages, seedSources, seedStudentCourses, seedStudentProcess,
+  seedPayments, seedPipeline, seedProcessStages, seedSources, seedStudentCourses, seedStudentProcess,
   seedStudents, seedTasks, seedTeam,
 } from "./seed";
 
@@ -28,6 +28,7 @@ interface State {
   activities: Activity[];
   tasks: Task[];
   channels: ChannelIntegration[];
+  payments: Payment[];
 
   // actions
   addLead: (l: Omit<Lead, "id" | "created_at">) => Lead;
@@ -49,6 +50,8 @@ interface State {
   setProcessStage: (student_id: ID, service_id: ID, stage_id: ID) => void;
 
   addActivity: (a: Omit<Activity, "id" | "created_at">) => Activity;
+
+  addPayment: (p: Omit<Payment, "id" | "created_at">) => Payment;
 
   addTask: (t: Omit<Task, "id">) => Task;
   toggleTask: (id: ID) => void;
@@ -82,6 +85,7 @@ const initial = {
   activities: seedActivities,
   tasks: seedTasks,
   channels: seedChannels,
+  payments: seedPayments,
 };
 
 export const useStore = create<State>()(
@@ -110,7 +114,7 @@ export const useStore = create<State>()(
           email: lead.email,
           phone: lead.phone,
           converted_at: new Date().toISOString(),
-          assigned_to: lead.assigned_to,
+          assigned_to: lead.assigned_to || [],
           ...extra,
         };
         set((s) => ({
@@ -174,6 +178,12 @@ export const useStore = create<State>()(
             : s.leads,
         }));
         return act;
+      },
+
+      addPayment: (p) => {
+        const pay: Payment = { ...p, id: uid("pay"), created_at: new Date().toISOString() };
+        set((s) => ({ payments: [pay, ...s.payments] }));
+        return pay;
       },
 
       addTask: (t) => {

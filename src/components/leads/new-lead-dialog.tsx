@@ -55,7 +55,7 @@ export function NewLeadDialog({
       country_interest: v.country_interest,
       source_id: v.source_id,
       stage_id: v.stage_id,
-      assigned_to: v.assigned_to || undefined,
+      assigned_to: v.assigned_to ? [v.assigned_to] : [],
       notes: v.notes,
     });
     toast.success("Lead created");

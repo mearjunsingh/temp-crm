@@ -34,7 +34,7 @@ export interface Lead {
   country_interest?: string;
   source_id: ID;
   stage_id: ID;
-  assigned_to?: ID;
+  assigned_to: ID[]; // Changed to array for multiple teammates
   notes?: string;
   created_at: string;
   last_activity_at?: string;
@@ -51,7 +51,7 @@ export interface Student {
   nationality?: string;
   address?: string;
   converted_at: string;
-  assigned_to?: ID;
+  assigned_to: ID[]; // Changed to array
 }
 
 export type CourseLevel = "certificate" | "diploma" | "bachelor" | "master" | "phd";
@@ -109,6 +109,20 @@ export interface StudentProcess {
   service_id: ID;
   stage_id: ID;
   entered_at: string;
+}
+
+export type PaymentStatus = "pending" | "completed" | "failed" | "refunded";
+export type PaymentMethod = "cash" | "bank_transfer" | "online" | "cheque";
+export interface Payment {
+  id: ID;
+  student_id: ID;
+  amount: number;
+  currency: string;
+  status: PaymentStatus;
+  method: PaymentMethod;
+  reference?: string;
+  notes?: string;
+  created_at: string;
 }
 
 export type ActivityChannel = "whatsapp" | "viber" | "sms" | "email" | "call" | "note";

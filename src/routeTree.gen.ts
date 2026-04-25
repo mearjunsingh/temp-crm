@@ -19,6 +19,8 @@ import { Route as DocumentsRouteImport } from './routes/documents'
 import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as ActivitiesRouteImport } from './routes/activities'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as StudentsIndexRouteImport } from './routes/students.index'
+import { Route as LeadsIndexRouteImport } from './routes/leads.index'
 import { Route as StudentsStudentIdRouteImport } from './routes/students.$studentId'
 import { Route as LeadsLeadIdRouteImport } from './routes/leads.$leadId'
 
@@ -72,6 +74,16 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudentsIndexRoute = StudentsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => StudentsRoute,
+} as any)
+const LeadsIndexRoute = LeadsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LeadsRoute,
+} as any)
 const StudentsStudentIdRoute = StudentsStudentIdRouteImport.update({
   id: '/$studentId',
   path: '/$studentId',
@@ -96,20 +108,22 @@ export interface FileRoutesByFullPath {
   '/team': typeof TeamRoute
   '/leads/$leadId': typeof LeadsLeadIdRoute
   '/students/$studentId': typeof StudentsStudentIdRoute
+  '/leads/': typeof LeadsIndexRoute
+  '/students/': typeof StudentsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/activities': typeof ActivitiesRoute
   '/courses': typeof CoursesRoute
   '/documents': typeof DocumentsRoute
-  '/leads': typeof LeadsRouteWithChildren
   '/process': typeof ProcessRoute
   '/settings': typeof SettingsRoute
-  '/students': typeof StudentsRouteWithChildren
   '/tasks': typeof TasksRoute
   '/team': typeof TeamRoute
   '/leads/$leadId': typeof LeadsLeadIdRoute
   '/students/$studentId': typeof StudentsStudentIdRoute
+  '/leads': typeof LeadsIndexRoute
+  '/students': typeof StudentsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -125,6 +139,8 @@ export interface FileRoutesById {
   '/team': typeof TeamRoute
   '/leads/$leadId': typeof LeadsLeadIdRoute
   '/students/$studentId': typeof StudentsStudentIdRoute
+  '/leads/': typeof LeadsIndexRoute
+  '/students/': typeof StudentsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -141,20 +157,22 @@ export interface FileRouteTypes {
     | '/team'
     | '/leads/$leadId'
     | '/students/$studentId'
+    | '/leads/'
+    | '/students/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/activities'
     | '/courses'
     | '/documents'
-    | '/leads'
     | '/process'
     | '/settings'
-    | '/students'
     | '/tasks'
     | '/team'
     | '/leads/$leadId'
     | '/students/$studentId'
+    | '/leads'
+    | '/students'
   id:
     | '__root__'
     | '/'
@@ -169,6 +187,8 @@ export interface FileRouteTypes {
     | '/team'
     | '/leads/$leadId'
     | '/students/$studentId'
+    | '/leads/'
+    | '/students/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -256,6 +276,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/students/': {
+      id: '/students/'
+      path: '/'
+      fullPath: '/students/'
+      preLoaderRoute: typeof StudentsIndexRouteImport
+      parentRoute: typeof StudentsRoute
+    }
+    '/leads/': {
+      id: '/leads/'
+      path: '/'
+      fullPath: '/leads/'
+      preLoaderRoute: typeof LeadsIndexRouteImport
+      parentRoute: typeof LeadsRoute
+    }
     '/students/$studentId': {
       id: '/students/$studentId'
       path: '/$studentId'
@@ -275,20 +309,24 @@ declare module '@tanstack/react-router' {
 
 interface LeadsRouteChildren {
   LeadsLeadIdRoute: typeof LeadsLeadIdRoute
+  LeadsIndexRoute: typeof LeadsIndexRoute
 }
 
 const LeadsRouteChildren: LeadsRouteChildren = {
   LeadsLeadIdRoute: LeadsLeadIdRoute,
+  LeadsIndexRoute: LeadsIndexRoute,
 }
 
 const LeadsRouteWithChildren = LeadsRoute._addFileChildren(LeadsRouteChildren)
 
 interface StudentsRouteChildren {
   StudentsStudentIdRoute: typeof StudentsStudentIdRoute
+  StudentsIndexRoute: typeof StudentsIndexRoute
 }
 
 const StudentsRouteChildren: StudentsRouteChildren = {
   StudentsStudentIdRoute: StudentsStudentIdRoute,
+  StudentsIndexRoute: StudentsIndexRoute,
 }
 
 const StudentsRouteWithChildren = StudentsRoute._addFileChildren(
@@ -310,3 +348,12 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}

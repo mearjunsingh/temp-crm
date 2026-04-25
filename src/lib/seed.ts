@@ -1,7 +1,7 @@
 import type {
   Activity, ChannelIntegration, Course, DocumentRecord, Lead, LeadSource,
   MigrationService, PipelineStage, ProcessStage, Student, StudentCourse,
-  StudentProcess, Task, TeamMember,
+  StudentProcess, Task, TeamMember, Payment,
 } from "./types";
 
 const now = Date.now();
@@ -43,21 +43,27 @@ export const seedProcessStages: ProcessStage[] = [
 ];
 
 export const seedLeads: Lead[] = [
-  { id: "ld_1", full_name: "Priya Shah", email: "priya.s@mail.com", phone: "+91 98200 11122", country_interest: "Canada", source_id: "src_meta", stage_id: "stg_new", assigned_to: "tm_2", created_at: daysAgo(1), last_activity_at: daysAgo(1) },
-  { id: "ld_2", full_name: "Omar Haddad", email: "omar.h@mail.com", phone: "+971 50 223 9988", country_interest: "UK", source_id: "src_form", stage_id: "stg_new", assigned_to: "tm_3", created_at: daysAgo(2) },
-  { id: "ld_3", full_name: "Lucia Rossi", email: "lucia@mail.com", phone: "+39 345 112 9988", country_interest: "Australia", source_id: "src_wa", stage_id: "stg_contact", assigned_to: "tm_2", created_at: daysAgo(4), last_activity_at: daysAgo(1) },
-  { id: "ld_4", full_name: "Daniel Okafor", email: "daniel.o@mail.com", phone: "+234 802 998 1122", country_interest: "Canada", source_id: "src_ref", stage_id: "stg_contact", assigned_to: "tm_3", created_at: daysAgo(6), last_activity_at: daysAgo(2) },
-  { id: "ld_5", full_name: "Mei Lin", email: "mei.lin@mail.com", phone: "+86 138 0011 9988", country_interest: "USA", source_id: "src_hook", stage_id: "stg_qual", assigned_to: "tm_2", created_at: daysAgo(9), last_activity_at: daysAgo(3) },
-  { id: "ld_6", full_name: "Hassan Ali", email: "hassan@mail.com", phone: "+92 300 445 9988", country_interest: "UK", source_id: "src_meta", stage_id: "stg_qual", assigned_to: "tm_3", created_at: daysAgo(11), last_activity_at: daysAgo(4) },
-  { id: "ld_7", full_name: "Anna Müller", email: "anna.m@mail.com", phone: "+49 151 223 9988", country_interest: "Germany", source_id: "src_form", stage_id: "stg_prop", assigned_to: "tm_2", created_at: daysAgo(14), last_activity_at: daysAgo(2) },
-  { id: "ld_8", full_name: "Carlos Mendes", email: "carlos@mail.com", phone: "+55 11 9988 1122", country_interest: "Portugal", source_id: "src_ref", stage_id: "stg_lost", assigned_to: "tm_3", created_at: daysAgo(20), lost_reason: "Chose competitor" },
+  { id: "ld_1", full_name: "Priya Shah", email: "priya.s@mail.com", phone: "+91 98200 11122", country_interest: "Canada", source_id: "src_meta", stage_id: "stg_new", assigned_to: ["tm_2"], created_at: daysAgo(1), last_activity_at: daysAgo(1) },
+  { id: "ld_2", full_name: "Omar Haddad", email: "omar.h@mail.com", phone: "+971 50 223 9988", country_interest: "UK", source_id: "src_form", stage_id: "stg_new", assigned_to: ["tm_3"], created_at: daysAgo(2) },
+  { id: "ld_3", full_name: "Lucia Rossi", email: "lucia@mail.com", phone: "+39 345 112 9988", country_interest: "Australia", source_id: "src_wa", stage_id: "stg_contact", assigned_to: ["tm_2", "tm_1"], created_at: daysAgo(4), last_activity_at: daysAgo(1) },
+  { id: "ld_4", full_name: "Daniel Okafor", email: "daniel.o@mail.com", phone: "+234 802 998 1122", country_interest: "Canada", source_id: "src_ref", stage_id: "stg_contact", assigned_to: ["tm_3"], created_at: daysAgo(6), last_activity_at: daysAgo(2) },
+  { id: "ld_5", full_name: "Mei Lin", email: "mei.lin@mail.com", phone: "+86 138 0011 9988", country_interest: "USA", source_id: "src_hook", stage_id: "stg_qual", assigned_to: ["tm_2"], created_at: daysAgo(9), last_activity_at: daysAgo(3) },
+  { id: "ld_6", full_name: "Hassan Ali", email: "hassan@mail.com", phone: "+92 300 445 9988", country_interest: "UK", source_id: "src_meta", stage_id: "stg_qual", assigned_to: ["tm_3"], created_at: daysAgo(11), last_activity_at: daysAgo(4) },
+  { id: "ld_7", full_name: "Anna Müller", email: "anna.m@mail.com", phone: "+49 151 223 9988", country_interest: "Germany", source_id: "src_form", stage_id: "stg_prop", assigned_to: ["tm_2"], created_at: daysAgo(14), last_activity_at: daysAgo(2) },
+  { id: "ld_8", full_name: "Carlos Mendes", email: "carlos@mail.com", phone: "+55 11 9988 1122", country_interest: "Portugal", source_id: "src_ref", stage_id: "stg_lost", assigned_to: ["tm_3"], created_at: daysAgo(20), lost_reason: "Chose competitor" },
 ];
 
 export const seedStudents: Student[] = [
-  { id: "st_1", lead_id: undefined, full_name: "Aisha Rahman", email: "aisha.r@mail.com", phone: "+880 171 223 9988", dob: "1999-03-12", nationality: "Bangladeshi", address: "Dhaka, BD", converted_at: daysAgo(60), assigned_to: "tm_2" },
-  { id: "st_2", full_name: "Jin Park", email: "jin.park@mail.com", phone: "+82 10 2233 9988", dob: "2000-07-22", nationality: "Korean", address: "Seoul, KR", converted_at: daysAgo(45), assigned_to: "tm_3" },
-  { id: "st_3", full_name: "Noah Silva", email: "noah.s@mail.com", phone: "+55 21 9988 1122", dob: "1998-11-02", nationality: "Brazilian", address: "Rio, BR", converted_at: daysAgo(30), assigned_to: "tm_2" },
-  { id: "st_4", full_name: "Fatima Zahra", email: "fatima.z@mail.com", phone: "+212 661 998 112", dob: "2001-05-18", nationality: "Moroccan", address: "Casablanca, MA", converted_at: daysAgo(15), assigned_to: "tm_3" },
+  { id: "st_1", lead_id: undefined, full_name: "Aisha Rahman", email: "aisha.r@mail.com", phone: "+880 171 223 9988", dob: "1999-03-12", nationality: "Bangladeshi", address: "Dhaka, BD", converted_at: daysAgo(60), assigned_to: ["tm_2"] },
+  { id: "st_2", full_name: "Jin Park", email: "jin.park@mail.com", phone: "+82 10 2233 9988", dob: "2000-07-22", nationality: "Korean", address: "Seoul, KR", converted_at: daysAgo(45), assigned_to: ["tm_3"] },
+  { id: "st_3", full_name: "Noah Silva", email: "noah.s@mail.com", phone: "+55 21 9988 1122", dob: "1998-11-02", nationality: "Brazilian", address: "Rio, BR", converted_at: daysAgo(30), assigned_to: ["tm_2"] },
+  { id: "st_4", full_name: "Fatima Zahra", email: "fatima.z@mail.com", phone: "+212 661 998 112", dob: "2001-05-18", nationality: "Moroccan", address: "Casablanca, MA", converted_at: daysAgo(15), assigned_to: ["tm_3"] },
+];
+
+export const seedPayments: Payment[] = [
+  { id: "pay_1", student_id: "st_1", amount: 500, currency: "USD", status: "completed", method: "online", created_at: daysAgo(30) },
+  { id: "pay_2", student_id: "st_1", amount: 1200, currency: "USD", status: "completed", method: "bank_transfer", created_at: daysAgo(10) },
+  { id: "pay_3", student_id: "st_2", amount: 1400, currency: "USD", status: "pending", method: "online", created_at: daysAgo(5) },
 ];
 
 export const seedCourses: Course[] = [
